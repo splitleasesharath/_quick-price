@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Price Modification Dashboard | Split Lease</title>
+    <link rel="stylesheet" href="src/css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Corporate Header -->
+    <header class="corporate-header">
+        <div class="header-content">
+            <div class="logo">
+                <span class="logo-text">Split<span class="logo-accent">.lease</span></span>
+            </div>
+            <nav class="header-nav">
+                <a href="#" class="nav-link">Dashboard</a>
+                <a href="#" class="nav-link active">Quick Price</a>
+                <a href="#" class="nav-link">Listings</a>
+                <a href="#" class="nav-link">Settings</a>
+            </nav>
+            <div class="user-section">
+                <span class="user-email" id="currentUserEmail">admin@splitlease.com</span>
+                <button class="btn-logout">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Page Container -->
+    <main class="main-container">
+        <!-- Page Title -->
+        <div class="page-header">
+            <h1 class="page-title">Quick Price Modification Dashboard</h1>
+            <div class="page-actions">
+                <a href="#" class="btn btn-secondary">Go to Listings Overview</a>
+                <a href="#" class="btn btn-primary">Change Prices</a>
+            </div>
+        </div>
+
+        <!-- Main Content Grid -->
+        <div class="content-grid">
+            <!-- Left Sidebar - Filters -->
+            <aside class="filter-sidebar">
+                <div class="filter-section">
+                    <h3 class="section-title">Filter Listings</h3>
+
+                    <!-- Rental Type Filter -->
+                    <div class="filter-group">
+                        <label class="filter-label">Rental Type</label>
+                        <select id="filterRentalType" class="filter-select">
+                            <option value="">All Types</option>
+                            <option value="entire_place">Entire Place</option>
+                            <option value="private_room">Private Room</option>
+                            <option value="shared_room">Shared Room</option>
+                            <option value="studio">Studio</option>
+                            <option value="apartment">Apartment</option>
+                        </select>
+                        <button class="btn-reset" data-reset="filterRentalType">Reset</button>
+                    </div>
+
+                    <!-- Search Listing Name -->
+                    <div class="filter-group">
+                        <label class="filter-label">Search Listing</label>
+                        <input type="text" id="filterListingName" class="filter-input" placeholder="Search by listing name...">
+                        <button class="btn-reset" data-reset="filterListingName">Reset</button>
+                    </div>
+
+                    <!-- Search Host -->
+                    <div class="filter-group">
+                        <label class="filter-label">Search Host</label>
+                        <input type="text" id="filterHost" class="filter-input" placeholder="Search by host email...">
+                        <button class="btn-reset" data-reset="filterHost">Reset</button>
+                    </div>
+
+                    <!-- Borough Filter -->
+                    <div class="filter-group">
+                        <label class="filter-label">Select Borough</label>
+                        <select id="filterBorough" class="filter-select">
+                            <option value="">All Boroughs</option>
+                            <option value="manhattan">Manhattan</option>
+                            <option value="brooklyn">Brooklyn</option>
+                            <option value="queens">Queens</option>
+                            <option value="bronx">Bronx</option>
+                            <option value="staten_island">Staten Island</option>
+                        </select>
+                        <button class="btn-reset" data-reset="filterBorough">Reset</button>
+                    </div>
+
+                    <!-- Location Hood Filter -->
+                    <div class="filter-group">
+                        <label class="filter-label">Select Neighborhood</label>
+                        <select id="filterHood" class="filter-select">
+                            <option value="">All Neighborhoods</option>
+                        </select>
+                        <button class="btn-reset" data-reset="filterHood">Reset</button>
+                    </div>
+
+                    <button id="clearAllFilters" class="btn btn-outline full-width">Clear All Filters</button>
+                </div>
+            </aside>
+
+            <!-- Center - Main Content -->
+            <section class="main-content">
+                <!-- Sort & Date Range Controls -->
+                <div class="sort-controls">
+                    <div class="sort-group">
+                        <label class="sort-label">Sort by Creation Date</label>
+                        <button id="sortDirection" class="btn-sort" data-direction="desc">
+                            <span class="sort-icon">&#8595;</span> Newest First
+                        </button>
+                    </div>
+                    <div class="date-range-group">
+                        <div class="date-picker-wrapper">
+                            <label class="date-label">From</label>
+                            <input type="date" id="dateFrom" class="date-input">
+                        </div>
+                        <div class="date-picker-wrapper">
+                            <label class="date-label">To</label>
+                            <input type="date" id="dateTo" class="date-input">
+                        </div>
+                    </div>
+                    <div class="results-info">
+                        <span id="resultsCount">0</span> listings found
+                    </div>
+                </div>
+
+                <!-- Listings Table -->
+                <div class="listings-table-wrapper">
+                    <table class="listings-table" id="listingsTable">
+                        <thead>
+                            <tr>
+                                <th class="col-sticky">Listing Name</th>
+                                <th>Status</th>
+                                <th>Rental Type</th>
+                                <th>Host Email</th>
+                                <th>Borough</th>
+                                <th>Neighborhood</th>
+                                <th>Unit Markup</th>
+                                <th>Weekly Rate</th>
+                                <th>Monthly Rate</th>
+                                <th>5-Night Rate</th>
+                                <th>4-Night Rate</th>
+                                <th>3-Night Rate</th>
+                                <th>2-Night Rate</th>
+                                <th>Cleaning Fee</th>
+                                <th>Damage Deposit</th>
+                                <th>Price Override</th>
+                                <th>Unique ID</th>
+                                <th>Created</th>
+                                <th class="col-actions">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="listingsBody">
+                            <!-- Listings will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Bulk Actions -->
+                <div class="bulk-actions">
+                    <button id="updateAllPrices" class="btn btn-primary btn-large">
+                        Update Price Lists for All Listings
+                    </button>
+                </div>
+            </section>
+
+            <!-- Right Sidebar - Global Pricing Configuration -->
+            <aside class="pricing-sidebar">
+                <div class="pricing-section">
+                    <h3 class="section-title">Site-Wide Price Configuration</h3>
+
+                    <div class="pricing-group">
+                        <label class="pricing-label">Overall Site Markup</label>
+                        <div class="pricing-value">
+                            <input type="number" id="overallMarkup" class="pricing-input" value="15" readonly>
+                            <span class="pricing-unit">%</span>
+                        </div>
+                    </div>
+
+                    <div class="pricing-group">
+                        <label class="pricing-label">Weekly Markup</label>
+                        <div class="pricing-value">
+                            <input type="number" id="weeklyMarkup" class="pricing-input" value="10" readonly>
+                            <span class="pricing-unit">%</span>
+                        </div>
+                    </div>
+
+                    <div class="pricing-group">
+                        <label class="pricing-label">Unused Nights Discount</label>
+                        <div class="pricing-value">
+                            <input type="number" id="unusedNightsDiscount" class="pricing-input" value="5" readonly>
+                            <span class="pricing-unit">%</span>
+                        </div>
+                    </div>
+
+                    <div class="pricing-group">
+                        <label class="pricing-label">Full-Time Discount (7 nights)</label>
+                        <div class="pricing-value">
+                            <input type="number" id="fullTimeDiscount" class="pricing-input" value="20" readonly>
+                            <span class="pricing-unit">%</span>
+                        </div>
+                    </div>
+
+                    <div class="pricing-info">
+                        <p class="info-text">These values are read-only. Contact system admin to modify global pricing parameters.</p>
+                    </div>
+                </div>
+
+                <div class="zat-config-section">
+                    <h3 class="section-title">ZAT-Price Configuration</h3>
+                    <div class="zat-status">
+                        <span class="status-indicator active"></span>
+                        <span>Configuration Active</span>
+                    </div>
+                    <button class="btn btn-outline full-width" id="viewZatConfig">View Configuration</button>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal-overlay" id="deleteModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Confirm Deletion</h3>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-message">Are you sure you want to delete this listing?</p>
+                <p class="listing-name-confirm" id="listingToDelete"></p>
+                <p class="warning-text">This action cannot be undone.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelDelete">Cancel</button>
+                <button class="btn btn-danger" id="confirmDelete">Yes, Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Active Listing Warning Modal -->
+    <div class="modal-overlay" id="activeWarningModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Warning: Active Listing</h3>
+                <button class="modal-close" id="closeActiveModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-message">This listing is currently <strong>ACTIVE</strong>.</p>
+                <p class="warning-text">Deleting an active listing may affect ongoing reservations. Please deactivate the listing first or confirm you want to proceed.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelActiveDelete">Cancel</button>
+                <button class="btn btn-warning" id="deactivateFirst">Deactivate First</button>
+                <button class="btn btn-danger" id="deleteAnyway">Delete Anyway</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Scripts -->
+    <script src="src/js/mockData.js"></script>
+    <script src="src/js/app.js"></script>
+</body>
+</html>
